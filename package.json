@@ -1,0 +1,7 @@
+{
+  "name": "blackjack-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline PWA: doradca strategii blackjack, liczenie Hi-Lo, trening",
+  "scripts": { "test": "node tests/run.js" }
+}

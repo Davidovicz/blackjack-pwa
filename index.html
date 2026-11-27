@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BJ Doradca</title>
+  <meta name="description" content="Doradca strategii podstawowej, liczenie Hi-Lo i trening — działa offline.">
+  <meta name="theme-color" content="#0f1512">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BJ Doradca">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="views">
+
+    <!-- ============ DORADCA ============ -->
+    <section class="view active" id="view-advisor" aria-label="Doradca">
+      <div class="rules-line" id="adv-rules"></div>
+
+      <div class="result" id="adv-result">
+        <div class="result-hand" id="adv-hand">Wybierz swoje karty i kartę krupiera</div>
+        <div class="result-action" id="adv-action">—</div>
+        <div class="result-badges" id="adv-badges"></div>
+        <div class="result-why" id="adv-why"></div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="label-row"><span>Karta krupiera</span><span class="muted" id="adv-dealer-txt"></span></div>
+      <div class="card-grid dealer" id="adv-dealer"></div>
+
+      <div class="label-row"><span id="adv-player-label">Moje karty</span><span class="muted" id="adv-player-txt"></span></div>
+      <div class="card-grid player" id="adv-player"></div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="adv-undo">Cofnij</button>
+        <button class="btn blue hidden" id="adv-split">Graj po splicie</button>
+        <button class="btn primary" id="adv-new">Nowe rozdanie</button>
+      </div>
+    </section>
+
+    <!-- ============ LICZENIE ============ -->
+    <section class="view" id="view-count" aria-label="Liczenie kart">
+      <div class="stats-grid">
+        <div class="stat big"><div class="stat-label">True count</div><div class="stat-value" id="cnt-tc">0</div></div>
+        <div class="stat big"><div class="stat-label">Running count</div><div class="stat-value" id="cnt-rc">0</div></div>
+        <div class="stat"><div class="stat-label">Wydane karty</div><div class="stat-value" id="cnt-dealt">0</div></div>
+        <div class="stat"><div class="stat-label">Talie do końca</div><div class="stat-value" id="cnt-left">6</div></div>
+      </div>
+      <div class="bet" id="cnt-bet">Stawka: 1 j.</div>
+      <div class="dev-hint" id="cnt-dev"></div>
+
+      <div class="spacer"></div>
+
+      <div class="count-buttons">
+        <button class="count-btn low" data-group="low"><span class="cb-cards">2–6</span><span class="cb-val">+1</span></button>
+        <button class="count-btn mid" data-group="mid"><span class="cb-cards">7–9</span><span class="cb-val">0</span></button>
+        <button class="count-btn high" data-group="high"><span class="cb-cards">10–A</span><span class="cb-val">−1</span></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn secondary" id="cnt-undo">Cofnij</button>
+        <button class="btn danger" id="cnt-shuffle">Tasowanie</button>
+      </div>
+    </section>
+
+    <!-- ============ TRENING ============ -->
+    <section class="view" id="view-train" aria-label="Trening">
+      <div class="segmented" id="train-tabs">
+        <button class="seg active" data-sub="quiz">Quiz strategii</button>
+        <button class="seg" data-sub="drill">Trening liczenia</button>
+      </div>
+
+      <div class="sub active" id="sub-quiz">
+        <div class="quiz-table">
+          <div class="quiz-side">
+            <div class="muted small">Krupier</div>
+            <div class="cards" id="quiz-dealer"></div>
+          </div>
+          <div class="quiz-side">
+            <div class="muted small" id="quiz-hand-txt">Ty</div>
+            <div class="cards" id="quiz-player"></div>
+          </div>
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback">Jaka jest poprawna akcja?</div>
+        <div class="spacer"></div>
+        <div class="quiz-answers" id="quiz-answers">
+          <button class="btn act-H" data-a="H">DOBIERZ</button>
+          <button class="btn act-S" data-a="S">STÓJ</button>
+          <button class="btn act-D" data-a="D">PODWÓJ</button>
+          <button class="btn act-P" data-a="P">ROZDZIEL</button>
+          <button class="btn act-R" data-a="R" id="quiz-r">PODDAJ</button>
+        </div>
+        <button class="btn primary hidden" id="quiz-next">Dalej</button>
+        <details class="quiz-stats">
+          <summary>Statystyki: <span id="quiz-pct">—</span></summary>
+          <div id="quiz-mistakes"></div>
+          <button class="btn secondary small-btn" id="quiz-reset">Wyzeruj statystyki</button>
+        </details>
+      </div>
+
+      <div class="sub" id="sub-drill">
+        <div class="drill-setup" id="drill-setup">
+          <div class="label-row"><span>Liczba kart</span></div>
+          <div class="segmented" id="drill-n">
+            <button class="seg" data-v="10">10</button>
+            <button class="seg active" data-v="20">20</button>
+            <button class="seg" data-v="30">30</button>
+            <button class="seg" data-v="52">52</button>
+          </div>
+          <div class="label-row"><span>Szybkość</span><span class="muted" id="drill-speed-txt">1,0 s / karta</span></div>
+          <input type="range" id="drill-speed" min="0.3" max="3" step="0.1" value="1">
+          <div class="muted small" id="drill-best"></div>
+          <div class="spacer"></div>
+          <button class="btn primary" id="drill-start">Start</button>
+        </div>
+
+        <div class="drill-run hidden" id="drill-run">
+          <div class="muted" id="drill-progress">1 / 20</div>
+          <div class="drill-card-wrap"><div class="playing-card huge" id="drill-card"></div></div>
+          <button class="btn secondary" id="drill-stop">Przerwij</button>
+        </div>
+
+        <div class="drill-answer hidden" id="drill-answer">
+          <div class="label-row"><span>Jaki jest running count?</span></div>
+          <div class="stepper">
+            <button class="btn secondary" id="drill-minus">−</button>
+            <div class="stepper-value" id="drill-value">0</div>
+            <button class="btn secondary" id="drill-plus">+</button>
+          </div>
+          <div class="quiz-feedback" id="drill-feedback"></div>
+          <div class="spacer"></div>
+          <button class="btn primary" id="drill-check">Sprawdź</button>
+          <button class="btn secondary hidden" id="drill-again">Jeszcze raz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ USTAWIENIA ============ -->
+    <section class="view" id="view-settings" aria-label="Ustawienia">
+      <h2>Zasady stołu</h2>
+      <div class="setting">
+        <div class="setting-label">Liczba talii</div>
+        <div class="segmented" data-setting="decks">
+          <button class="seg" data-v="1">1</button><button class="seg" data-v="2">2</button>
+          <button class="seg" data-v="6">6</button><button class="seg" data-v="8">8</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div class="setting-label">Krupier na miękkim 17</div>
+        <div class="segmented" data-setting="h17">
+          <button class="seg" data-v="false">Stoi (S17)</button><button class="seg" data-v="true">Dobiera (H17)</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div class="setting-label">Podwojenie po splicie (DAS)</div>
+        <div class="segmented" data-setting="das">
+          <button class="seg" data-v="true">Tak</button><button class="seg" data-v="false">Nie</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div class="setting-label">Poddanie (surrender)</div>
+        <div class="segmented" data-setting="surrender">
+          <button class="seg" data-v="true">Tak</button><button class="seg" data-v="false">Nie</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div class="setting-label">Wypłata za blackjacka</div>
+        <div class="segmented" data-setting="bj">
+          <button class="seg" data-v="3:2">3:2</button><button class="seg" data-v="6:5">6:5</button>
+        </div>
+        <div class="warning hidden" id="set-65">Uwaga: 6:5 to fatalne zasady. Przewaga kasyna rośnie o ok. 1,4 pkt proc. Szukaj stołu 3:2.</div>
+      </div>
+
+      <h2>Liczenie i stawki</h2>
+      <div class="setting">
+        <div class="setting-label">Jednostka stawki (€)</div>
+        <input class="input" type="number" inputmode="decimal" min="1" step="1" id="set-unit">
+      </div>
+      <div class="setting">
+        <div class="setting-label">Maksymalny spread</div>
+        <div class="segmented" data-setting="spread">
+          <button class="seg" data-v="4">1–4</button><button class="seg" data-v="6">1–6</button>
+          <button class="seg" data-v="8">1–8</button><button class="seg" data-v="12">1–12</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div class="setting-label">Odchylenia Illustrious 18 + Fab 4</div>
+        <div class="segmented" data-setting="deviations">
+          <button class="seg" data-v="true">Włączone</button><button class="seg" data-v="false">Wyłączone</button>
+        </div>
+        <div class="muted small">Gdy włączone, Doradca bierze true count z zakładki Liczenie.</div>
+      </div>
+
+      <h2>Informacje</h2>
+      <p class="muted small">Strategia podstawowa dla wielu talii (4–8). Po rozdzieleniu asów zakładamy jedną kartę na asa. Aplikacja działa offline i niczego nie wysyła.</p>
+      <p class="muted small" id="set-version"></p>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="view-advisor"><span class="tab-ico">🂡</span><span>Doradca</span></button>
+    <button class="tab" data-view="view-count"><span class="tab-ico">±</span><span>Liczenie</span></button>
+    <button class="tab" data-view="view-train"><span class="tab-ico">◎</span><span>Trening</span></button>
+    <button class="tab" data-view="view-settings"><span class="tab-ico">⚙</span><span>Ustawienia</span></button>
+  </nav>
+
+  <script src="js/strategy.js"></script>
+  <script src="js/deviations.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/counting.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui-advisor.js"></script>
+  <script src="js/ui-counting.js"></script>
+  <script src="js/ui-trainer.js"></script>
+  <script src="js/ui-settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
