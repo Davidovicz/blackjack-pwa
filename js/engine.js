@@ -153,7 +153,8 @@
       res.explanation = 'Blackjack! Nic nie rób, czekaj na wypłatę.';
       return res;
     }
-    if (fromSplit && cards[0] === 11 && opts.splitAcesOneCard !== false && cards.length >= 2 && !h.isPair) {
+    var allowSplit = opts.allowSplit !== false;
+    if (fromSplit && cards[0] === 11 && opts.splitAcesOneCard !== false && cards.length >= 2 && !(h.isPair && allowSplit)) {
       res.action = res.basic = res.code = 'S';
       res.explanation = 'Po rozdzieleniu asów zwykle dostajesz tylko jedną kartę.';
       return res;
@@ -166,7 +167,7 @@
 
     var ctx = {
       canDouble: cards.length === 2 && (!fromSplit || rules.das),
-      canSplit: h.isPair,
+      canSplit: h.isPair && allowSplit,
       canSurrender: rules.surrender && cards.length === 2 && !fromSplit
     };
 

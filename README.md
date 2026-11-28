@@ -101,5 +101,5 @@ Po zmianie dowolnego pliku podbij wersję w `sw.js`, np. z `bj-pwa-v1` na `bj-pw
 - Strategia podstawowa jest wielotaliowa (4–8 talii) i jest używana też przy 1 i 2 taliach. Liczba talii wpływa na liczenie (talie do końca i true count).
 - True count = running count / talie do końca, zaokrąglony w dół (−0,5 daje −1). Talie do końca są zaokrąglane do pół talii, minimum 0,5.
 - Stawka przy spreadzie 1–8 wynosi: TC ≤ 1 → 1 j., TC 2 → 2 j., TC 3 → 4 j., TC 4 → 6 j., TC 5+ → 8 j. Inny spread skaluje te wartości proporcjonalnie.
-- Po rozdzieleniu asów zakładamy, że dostajesz tylko jedną kartę na każdego asa.
+- Po rozdzieleniu Doradca pokazuje osobne zakładki „Ręka 1”, „Ręka 2”… (do 4 rąk). Karty wpisujesz dla każdej ręki po kolei. Po rozdzieleniu asów zakładamy jedną kartę na asa.
 - Odchylenia wymagają włączenia w Ustawieniach. Doradca bierze wtedy true count z zakładki Liczenie.

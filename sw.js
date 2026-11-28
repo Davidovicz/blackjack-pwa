@@ -1,6 +1,6 @@
 /* sw.js — cache wszystkich plików, potem działa offline.
  * Po zmianie dowolnego pliku podbij CACHE_VERSION, żeby telefony pobrały nową wersję. */
-var CACHE_VERSION = 'bj-pwa-v1';
+var CACHE_VERSION = 'bj-pwa-v2';
 var FILES = [
   './',
   'index.html',

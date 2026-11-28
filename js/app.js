@@ -1,7 +1,7 @@
 /* app.js — wspólny stan, zakładki, service worker */
 (function (root) {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var S = root.STORAGE;
 
   var DEFAULTS = {

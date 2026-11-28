@@ -215,3 +215,14 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); }
   .count-btn { min-height: 96px; }
   .result { min-height: 170px; }
 }
+
+/* ---------- Ręce po splicie ---------- */
+.hand-tabs { display: flex; gap: 6px; overflow-x: auto; }
+.hand-tab {
+  flex: 1 0 auto; min-height: 52px; min-width: 84px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 8px;
+}
+.hand-tab .ht-name { font-weight: 800; font-size: 14px; }
+.hand-tab .ht-cards { font-size: 12px; white-space: nowrap; }
+.hand-tab.active { background: #0c2a4a; color: #fff; border-color: var(--split); }

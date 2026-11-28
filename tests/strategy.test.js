@@ -153,3 +153,18 @@ test('Ubezpieczenie przy asie i TC +3', function () {
   assertEqual(E.advise({ cards: [10, 7], dealer: A, rules: S17, tc: 3 }).insurance, true);
   assertEqual(E.advise({ cards: [10, 7], dealer: A, rules: S17, tc: 2 }).insurance, false);
 });
+
+test('Split: 8 + 3 po splicie vs 6 = PODWÓJ (DAS), A + 9 po splicie asów = STÓJ', function () {
+  assertEqual(act([8, 3], 6, S17, { fromSplit: true }), 'D');
+  assertEqual(act([A, 9], 6, S17, { fromSplit: true }), 'S');
+  assertEqual(act([A, 5], 6, S17, { fromSplit: true }), 'S');
+});
+test('Split: ponowny split 8,8 dozwolony, a przy limicie rąk gra jak 16', function () {
+  assertEqual(act([8, 8], 6, S17, { fromSplit: true }), 'P');
+  assertEqual(act([8, 8], 10, S17, { fromSplit: true, allowSplit: false }), 'H');
+  assertEqual(act([A, A], 6, S17, { fromSplit: true, allowSplit: false }), 'S');
+});
+test('Split: po splicie nie można się poddać', function () {
+  var R = { decks: 6, h17: false, das: true, surrender: true };
+  assertEqual(act([10, 6], 10, R, { fromSplit: true }), 'H');
+});
